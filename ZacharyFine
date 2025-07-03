@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zachary Fine | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Zachary Fine</h1>
+    <p>Software Developer & Project Enthusiast</p>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="mailto:your.email@example.com">Contact</a>
+      <a href="https://github.com/ZacharyFine600" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        Welcome! I'm Zachary Fine, a software developer passionate about building impactful projects. Explore my work below!
+      </p>
+    </section>
+    <section id="projects">
+      <h2>Projects</h2>
+      <div id="projects-list">
+        <!-- Projects will be loaded here -->
+      </div>
+    </section>
+  </main>
+  <footer>
+    &copy; 2025 Zachary Fine. All rights reserved.
+  </footer>
+  <script>
+    fetch('projects.json')
+      .then(res => res.json())
+      .then(projects => {
+        const list = document.getElementById('projects-list');
+        projects.forEach(proj => {
+          const div = document.createElement('div');
+          div.className = 'project';
+          div.innerHTML = `
+            <h3><a href="${proj.link}" target="_blank">${proj.name}</a></h3>
+            <p>${proj.description}</p>
+            ${proj.image ? `<img src="${proj.image}" alt="${proj.name} screenshot">` : ''}
+          `;
+          list.appendChild(div);
+        });
+      });
+  </script>
+</body>
+</html>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f5f6fa;
+  color: #222;
+}
+header {
+  background: #282c34;
+  color: #fff;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+header h1 {
+  margin: 0 0 0.5rem;
+}
+header nav a {
+  margin: 0 1rem;
+  color: #61dafb;
+  text-decoration: none;
+  font-weight: bold;
+}
+header nav a:hover {
+  text-decoration: underline;
+}
+main {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+section {
+  margin-bottom: 2rem;
+}
+#projects-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.project {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: 1rem;
+  transition: transform 0.1s;
+}
+.project:hover {
+  transform: translateY(-4px) scale(1.025);
+}
+.project img {
+  max-width: 100%;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+footer {
+  background: #282c34;
+  color: #fff;
+  text-align: center;
+  padding: 1rem 0;
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+}
+@media (max-width: 600px) {
+  main {
+    padding: 0 0.5rem;
+  }
+  #projects-list {
+    grid-template-columns: 1fr;
+  }
+}
+[
+  {
+    "name": "Awesome Project 1",
+    "description": "A brief description of your project goes here. What does it do? Why is it cool?",
+    "link": "https://github.com/ZacharyFine600/awesome-project-1",
+    "image": ""
+  },
+  {
+    "name": "Portfolio Website",
+    "description": "This very site! Built with HTML, CSS, and vanilla JavaScript. Responsive and easy to update.",
+    "link": "https://github.com/ZacharyFine600/portfolio-website",
+    "image": ""
+  }
+]
