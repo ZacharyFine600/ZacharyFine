@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Awesome Project 1",
+    "description": "Automation scripts that streamline data entry and reporting for small businesses.",
+    "link": "https://github.com/ZacharyFine600/awesome-project-1",
+    "technologies": ["Python", "FastAPI", "PostgreSQL"],
+    "highlight": "Cut weekly reporting time by 60% through workflow automation."
+  },
+  {
+    "name": "Portfolio Website",
+    "description": "This responsive single-page site showcases projects, skills, and an interactive AI agent.",
+    "link": "https://github.com/ZacharyFine600/portfolio-website",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "highlight": "Built without frameworks to keep things lightweight and easy to host."
+  },
+  {
+    "name": "Creative Prompt Studio",
+    "description": "A web tool that helps designers rapidly experiment with AI-generated mood boards.",
+    "link": "https://github.com/ZacharyFine600/creative-prompt-studio",
+    "technologies": ["Next.js", "TypeScript", "OpenAI API"],
+    "highlight": "Enables teams to iterate on visual concepts in minutes instead of hours."
+  }
+]

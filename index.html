@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zachary Fine | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>Zachary Fine</h1>
+    <p>Software Developer & Project Enthusiast</p>
+    <nav class="hero-nav" aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#assistant">AI Agent</a>
+      <a href="mailto:your.email@example.com">Contact</a>
+      <a href="https://github.com/ZacharyFine600" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="panel">
+      <h2>About Me</h2>
+      <p>
+        Welcome! I'm Zachary Fine, a software developer passionate about building impactful projects.
+        I enjoy crafting user-friendly web experiences, experimenting with automation, and exploring
+        creative applications of AI.
+      </p>
+    </section>
+
+    <section id="projects" class="panel">
+      <h2>Projects</h2>
+      <p class="panel-subtitle">A few highlights from my recent work.</p>
+      <div id="projects-list" class="projects-grid" aria-live="polite">
+        <!-- Projects will be injected here -->
+      </div>
+    </section>
+
+    <section id="assistant" class="panel">
+      <h2>Ask the Portfolio Agent</h2>
+      <p class="panel-subtitle">
+        Curious about Zachary's work? Ask the AI agent for quick answers about skills, projects, and background.
+      </p>
+      <div class="agent">
+        <div class="agent-window" id="chat-window" aria-live="polite" aria-label="Conversation">
+          <div class="agent-message agent-message--assistant">
+            Hi! I'm the portfolio agent. Ask me about Zachary's skills, projects, or how to get in touch.
+          </div>
+        </div>
+        <form id="agent-form" class="agent-form" autocomplete="off">
+          <label class="visually-hidden" for="agent-input">Ask a question</label>
+          <input id="agent-input" name="prompt" type="text" placeholder="Ask about Zachary's work..." required />
+          <button type="submit">Send</button>
+        </form>
+        <p id="agent-status" class="agent-status" role="status" aria-live="polite"></p>
+        <div class="agent-suggestions" aria-label="Suggested questions">
+          <button type="button" data-question="What technologies does Zachary use?">Tech stack</button>
+          <button type="button" data-question="Tell me about Zachary's projects.">Projects overview</button>
+          <button type="button" data-question="How can I contact Zachary?">Contact</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="autonomy" class="panel">
+      <h2>Autonomous Investment Mode</h2>
+      <p class="panel-subtitle">
+        A background agent continuously researches ideas, evaluates risk, and updates its plan without additional prompts.
+      </p>
+      <div class="autonomy" aria-live="polite">
+        <div class="autonomy-grid">
+          <section class="autonomy-controls" aria-label="Autonomy controls">
+            <div class="autonomy-buttons">
+              <button type="button" id="autonomy-start">Activate</button>
+              <button type="button" id="autonomy-stop">Pause</button>
+            </div>
+            <p id="autonomy-status" class="autonomy-status" role="status"></p>
+            <dl class="autonomy-summary" id="autonomy-summary">
+              <div>
+                <dt>Capital</dt>
+                <dd id="autonomy-capital">$0.00</dd>
+              </div>
+              <div>
+                <dt>Daily P&L</dt>
+                <dd id="autonomy-pnl">$0.00</dd>
+              </div>
+              <div>
+                <dt>Risk Posture</dt>
+                <dd id="autonomy-posture">Balanced</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="autonomy-positions" aria-label="Live positions">
+            <h3>Active Positions</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Symbol</th>
+                  <th scope="col">Exposure</th>
+                  <th scope="col">Entry</th>
+                  <th scope="col">Last</th>
+                  <th scope="col">Return</th>
+                </tr>
+              </thead>
+              <tbody id="autonomy-positions">
+                <tr>
+                  <td colspan="5">No active trades — monitoring opportunities.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="autonomy-metrics" aria-label="Market and strategy context">
+            <h3>Strategy Insights</h3>
+            <ul id="autonomy-insights">
+              <li>Signals will appear here once the agent begins its cycle.</li>
+            </ul>
+          </section>
+        </div>
+        <div class="autonomy-log" id="autonomy-log" aria-label="Autonomous agent log"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; <span id="year"></span> Zachary Fine. All rights reserved.
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
